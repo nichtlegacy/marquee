@@ -1,0 +1,72 @@
+# marquee with Docker Compose.
+#
+# Follow docs/operations.md for the Bash prompts and first preview.
+# Create config, data and secrets as the user below. Use mode 700 for
+# secrets and 600 for its files. An empty webhook file disables posting.
+# Run doctor and render before starting scheduled delivery.
+name: marquee
+
+services:
+  marquee:
+    image: ghcr.io/nichtlegacy/marquee:latest
+    build: .                                # `docker compose build` for a local image
+    container_name: marquee
+    restart: unless-stopped
+    user: "1000:1000"                       # your `id -u`:`id -g`, owner of ./config and ./data
+    environment:
+      TZ: Europe/Berlin
+      LOG_LEVEL: INFO
+      PLEX_URL: http://plex:32400
+      PLEX_TOKEN_FILE: /run/secrets/plex_token
+      TMDB_READ_TOKEN_FILE: /run/secrets/tmdb_read_token
+      DISCORD_WEBHOOK_URL_FILE: /run/secrets/discord_webhook_url
+      # Optional: upgrade detection and "next week". Uncomment together with the secrets below.
+      # RADARR_URL: http://radarr:7878
+      # RADARR_API_KEY_FILE: /run/secrets/radarr_api_key
+      # SONARR_URL: http://sonarr:8989
+      # SONARR_API_KEY_FILE: /run/secrets/sonarr_api_key
+      # SEERR_URL: http://seerr:5055
+      # SEERR_API_KEY_FILE: /run/secrets/seerr_api_key
+    secrets:
+      - plex_token
+      - tmdb_read_token
+      - discord_webhook_url
+      # - radarr_api_key
+      # - sonarr_api_key
+      # - seerr_api_key
+    volumes:
+      - ./config:/config                    # config.yml (`marquee init` writes an example)
+      - ./data:/data                        # state.json: message ids, hero history
+      # - /path/to/posters:/assets:ro       # optional, posters.source: assets
+    # Chromium only needs /tmp; everything else stays read-only.
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    shm_size: 256m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "marquee", "healthcheck", "--allow-fresh"]
+      interval: 5m
+      timeout: 20s
+      start_period: 2m
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+secrets:
+  plex_token:
+    file: ./secrets/plex_token
+  tmdb_read_token:
+    file: ./secrets/tmdb_read_token
+  discord_webhook_url:
+    file: ./secrets/discord_webhook_url
+  # radarr_api_key:
+  #   file: ./secrets/radarr_api_key
+  # sonarr_api_key:
+  #   file: ./secrets/sonarr_api_key
+  # seerr_api_key:
+  #   file: ./secrets/seerr_api_key

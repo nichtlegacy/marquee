@@ -1,0 +1,14 @@
+.git
+.venv
+.env
+config
+secrets
+data
+out
+docs
+tests
+**/__pycache__
+.pytest_cache
+.ruff_cache
+*.png
+site

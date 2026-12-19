@@ -1,0 +1,45 @@
+# English. The reference locale: every key used by marquee is defined here, and any key a
+# translation leaves out falls back to this file.
+name: English
+tmdb_language: en-US
+
+number:
+  decimal: "."
+  thousands: ","
+percent: "{n}%"
+
+weekdays: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+months: [January, February, March, April, May, June, July, August, September, October, November, December]
+months_short: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+
+# Placeholders: {weekday} {day} {month} {month_name} {month_short} {year} {hour} {minute}
+formats:
+  card_date: "{weekday} {month_short} {day}"             # Fri Dec 18
+  as_of: "{month_short} {day}, {hour:02d}:{minute:02d}"  # as of Dec 16, 23:19
+  span_same_month: "{end_month_name} {start_day}–{end_day}"                   # December 7–13
+  span: "{start_month_name} {start_day} – {end_month_name} {end_day}"        # December 28 – January 3
+
+text:
+  headline: "New on Plex"
+  new_in_week: "New in week {week}"
+  next_week: "Next week"
+  as_of: "as of {date}"
+  stamp: "{span} · {as_of}"
+  episodes:
+    one: "{n} episode"
+    other: "{n} episodes"
+  movie: Movie
+  runtime_hours: "{h} h {m} min"
+  runtime_minutes: "{m} min"
+  nothing_yet: "Nothing new has arrived this week yet."
+  events:
+    series_premiere: Series premiere
+    season_premiere: Season premiere
+    season_finale: Season finale
+    series_finale: Series finale
+  # Discord message
+  week_line: "Week {week} · {span}"
+  open_plex: "Open in Plex"
+  footer_live: "Updated {time}"
+  footer_final: "Week closed · {time}"
+  image_alt: "New in week {week}: {titles}"

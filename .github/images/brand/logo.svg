@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#121318"/>
+  <circle cx="56.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="106.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="106.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="156.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="156.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="206.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="206.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="256.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="256.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="306.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="306.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="356.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="356.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="406.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="406.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="56.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="456.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="106.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="106.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="156.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="156.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="206.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="206.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="256.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="256.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="306.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="306.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="356.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="356.0" r="15" fill="#e5a00d"/>
+  <circle cx="56.0" cy="406.0" r="15" fill="#e5a00d"/>
+  <circle cx="456.0" cy="406.0" r="15" fill="#e5a00d"/>
+  <rect x="104" y="104" width="304" height="304" rx="28" fill="#1d1f27"/>
+  <path d="M164 352V160h44l48 86 48-86h44v192h-42V236l-50 88-50-88v116z" fill="#f4f4f5"/>
+</svg>

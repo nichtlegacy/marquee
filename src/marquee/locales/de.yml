@@ -1,0 +1,44 @@
+# German. Every key in en.yml should exist here; missing keys fall back to English.
+name: Deutsch
+tmdb_language: de-DE            # default for tmdb.language
+
+number:
+  decimal: ","
+  thousands: "."
+percent: "{n} %"
+
+weekdays: [Mo, Di, Mi, Do, Fr, Sa, So]
+months: [Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+months_short: [Jan., Feb., März, Apr., Mai, Juni, Juli, Aug., Sept., Okt., Nov., Dez.]
+
+# Placeholders: {weekday} {day} {month} {month_name} {month_short} {year} {hour} {minute}
+formats:
+  card_date: "{weekday} {day}.{month}."                  # Nächste Woche: "Fr 18.12."
+  as_of: "{day}.{month}., {hour:02d}:{minute:02d}"       # Stand 16.12., 23:19
+  span_same_month: "{start_day}.–{end_day}. {end_month_name}"                 # 7.–13. Dezember
+  span: "{start_day}. {start_month_name} – {end_day}. {end_month_name}"      # 28. Dezember – 3. Januar
+
+text:
+  headline: "Neu auf Plex"
+  new_in_week: "Neu in Woche {week}"
+  next_week: "Nächste Woche"
+  as_of: "Stand {date}"
+  stamp: "{span} · {as_of}"
+  episodes:
+    one: "{n} Folge"
+    other: "{n} Folgen"
+  movie: Film
+  runtime_hours: "{h} Std. {m} Min."
+  runtime_minutes: "{m} Min."
+  nothing_yet: "Diese Woche ist noch nichts Neues dazugekommen."
+  events:
+    series_premiere: Serienstart
+    season_premiere: Staffelstart
+    season_finale: Staffelfinale
+    series_finale: Serienfinale
+  # Discord message
+  week_line: "Woche {week} · {span}"
+  open_plex: "In Plex öffnen"
+  footer_live: "Aktualisiert {time}"
+  footer_final: "Woche abgeschlossen · {time}"
+  image_alt: "Neu in Woche {week}: {titles}"

@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a change to marquee.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the limitation in your current setup without sharing private data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should marquee behave?
+      description: A small example using fictional titles or libraries helps.
+    validations:
+      required: true

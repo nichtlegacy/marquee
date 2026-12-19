@@ -1,0 +1,27 @@
+marquee
+Copyright (c) 2026 nichtlegacy
+
+The MIT license in LICENSE covers the original marquee code, documentation
+and fictional demo illustrations. Third-party marks and artwork retain
+their respective rights. No rights to third-party brands are granted.
+
+Rating marks in src/marquee/render/assets/logos/ and the demo screenshots
+identify the source of each rating:
+- imdb.svg — IMDb
+- tmdb.svg — The Movie Database (TMDB)
+- rt-fresh.svg, rt-rotten.svg, rt-upright.svg and rt-spilled.svg —
+  Rotten Tomatoes (Fandango Media)
+
+Plex and Discord are trademarks of their respective owners. marquee is
+an independent project, unaffiliated with Plex, Discord, IMDb, Rotten
+Tomatoes or TMDB. Ratings and titles in the offline demo are fictional.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+Media retrieved from a configured server or API remains subject to its
+own terms. The project license does not grant redistribution rights for
+posters, backdrops or other media retrieved at runtime.
+
+The landing page uses Geist and Geist Mono by the Geist Project Authors
+and Noto Sans by the Noto Project Authors under the SIL Open Font License
+1.1. See site/fonts/OFL.txt in the source distribution.

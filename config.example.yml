@@ -1,0 +1,110 @@
+# marquee configuration.
+#
+# Behaviour lives here, secrets in the environment. Any value can reference an environment
+# variable as ${NAME} or ${NAME:-default}; NAME_FILE (a Docker/Compose secret) works too.
+# Blocks whose url comes out empty (seerr, an entry under arr, discord) count as "not configured".
+
+locale: de                  # de | en (or your own file in locale_dir), see docs/localization.md
+# locale_dir: /config/locales
+timezone: Europe/Berlin     # weeks run Monday 00:00 to Sunday 24:00 in this zone
+state_dir: /data            # message ids, hashes and hero history (state.json)
+
+branding:
+  name: ${MARQUEE_BRAND:-PLEX}   # poster brand and default Discord author
+  accent: "#e5a00d"              # amber: "+N" badges, event badges
+
+plex:
+  url: ${PLEX_URL}
+  token: ${PLEX_TOKEN}
+
+tmdb:
+  read_token: ${TMDB_READ_TOKEN}  # v4 "API Read Access Token" (read only is enough)
+  # language: de-DE              # default follows locale: calendar titles, genres, fallback descriptions
+  # image_languages: [de, en]     # default: [language, en]; posters and title logos
+
+# Optional. Used to hide upgrades (a better file of something that was already there)
+# and to fill "Next week" from the calendar. Leave the URL empty to switch one off.
+arr:
+  radarr:
+    type: radarr
+    url: ${RADARR_URL:-}
+    api_key: ${RADARR_API_KEY:-}
+  sonarr:
+    type: sonarr
+    url: ${SONARR_URL:-}
+    api_key: ${SONARR_API_KEY:-}
+
+# Optional. Titles that someone requested get a bonus for the large spot.
+seerr:
+  url: ${SEERR_URL:-}
+  api_key: ${SEERR_API_KEY:-}
+
+# One row per library, top to bottom, 1 to 5. `plex` is the library title as shown in Plex
+# (or its section key); `marquee libraries` lists them. Any movie or show library works,
+# e.g. kids' shows instead of anime. With fewer rows, "next week" gets more (docs/layout.md).
+libraries:
+  - plex: Movies
+    label: Filme
+    arr: radarr
+    emoji: "🎬"            # on the Discord button of the large spot; unicode or <:name:id>
+  - plex: TV Shows
+    label: Serien
+    arr: sonarr
+    emoji: "📺"
+  # - plex: Anime
+  #   label: Anime
+  #   arr: sonarr
+  #   emoji: "🌸"
+  #   hero: false          # never takes the large spot on the left
+  # - plex: Kids
+  #   label: Kinderserien
+  #   arr: sonarr
+  #   hero: false
+
+filters:
+  min_rating: 6.0          # IMDb, otherwise a vote-weighted TMDb score
+  min_votes_movie: 50      # TMDb votes below this count as "too unknown to judge"
+  min_votes_show: 10
+  hide_upgrades: true      # needs arr; a replaced file is not "new"
+  fill_rows: true          # top up short rows with the best of the rest
+  fill_with_new_episodes: true   # ...and then with shows that got new episodes
+  episode_max_age_days: 14       # returning shows: days since airing at evaluation
+
+hero:
+  max_same_library_in_row: 2     # e.g. at most two weeks in a row a movie on the left
+  seerr_bonus: true
+
+posters:
+  source: tmdb             # tmdb | plex | assets (local poster folder, see docs)
+  # asset_dir: /assets
+  # asset_patterns:
+  #   - "{asset_dir}/.central/{kind_plural}/tmdbid-{tmdb}/poster.jpg"
+  #   - "{asset_dir}/{library}/{title} ({year})/poster.jpg"
+
+display:
+  posters_per_row: 6
+  poster_ratings: false    # rating badge on every poster
+  row_counts: false        # "Movies +23" next to the row heading
+  library_totals: true     # bottom left: library sizes and "+N" this week
+  next_week: true          # "Next week" cards (needs arr)
+  next_week_cards: 4       # cards per row
+  next_week_rows: auto     # auto: 1 library row -> 3, 2 -> 2, 3+ -> 1; or 1-3
+  hero_ratings: [rt_critic, rt_audience, imdb, tmdb]   # order; dropped from the end if they don't fit
+  summary_lines: 3
+
+discord:
+  webhook_url: ${DISCORD_WEBHOOK_URL:-}
+  username: ${MARQUEE_USERNAME:-}       # empty = the name set on the webhook
+  avatar_url: ${MARQUEE_AVATAR_URL:-}
+  author: ${MARQUEE_AUTHOR:-}            # small line above the headline; empty = branding.name
+  # author_emoji: "<:myserver:123456789012345678>"
+  logo_url: ${MARQUEE_LOGO_URL:-}        # square image top right, e.g. your server logo
+  # headline: "New on Plex"            # default follows locale; {brand} and {week} work
+  plex_button: true        # "Open in Plex" and a button for the large spot (Plex Web links)
+  # plex_web_url: https://app.plex.tv/desktop   # or your own Plex Web
+  plex_emoji: ${MARQUEE_PLEX_EMOJI:-}    # <:Plex:id> on the Plex button and in the footer
+  silent: true             # no push notification for the weekly post
+
+schedule:
+  update_every_minutes: 60 # check for changes, render when needed
+  rollover_hour: 3         # Monday 03:00 the old week gets its final image

@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem with marquee.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Report vulnerabilities privately](https://github.com/nichtlegacy/marquee/security/advisories/new). Remove tokens, webhook URLs, server addresses and private media from your report.
+  - type: input
+    id: version
+    attributes:
+      label: Version and installation method
+      placeholder: "marquee --version, Docker Compose, linux/amd64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this with fictional data?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Relevant error or doctor check
+      description: Include only the relevant redacted lines.
+      render: text
