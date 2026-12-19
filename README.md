@@ -53,7 +53,7 @@ The example above shows three libraries. With two visible rows, the calendar can
   </tr>
 </table>
 
-[Compare layouts](docs/layout.md) or open the [interactive preview](site/index.html) locally to switch languages and libraries.
+[Compare layouts](docs/layout.md) or open the [interactive preview](https://marquee.nichtlegacy.com/) to switch languages and libraries.
 
 ## Quick start
 
