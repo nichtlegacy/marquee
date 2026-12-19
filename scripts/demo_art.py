@@ -4,7 +4,28 @@ import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from playwright.sync_api import sync_playwright
+
 from marquee.demo import demo_config, render_demo
+
+
+def discord_preview() -> None:
+    """Capture the landing page's message without the surrounding channel UI."""
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(device_scale_factor=2, reduced_motion="reduce")
+        page.goto(Path("site/index.html").resolve().as_uri())
+        page.add_style_tag(
+            content="""
+            .dc { width: 688px; box-shadow: none; }
+            .dc-head, .dc-day { display: none; }
+            .dc-scroll { padding-bottom: 16px; }
+        """
+        )
+        page.locator("#dc-poster").evaluate("img => img.decode()")
+        page.evaluate("document.fonts.ready")
+        page.locator(".dc").screenshot(path=".github/images/discord.png", omit_background=True)
+        browser.close()
 
 
 def main() -> None:
@@ -20,6 +41,8 @@ def main() -> None:
                 render_demo(demo_config(lang, libraries=["movies", "shows", *extra]), out)
                 target = Path("site/assets") / f"{name}.webp"
                 subprocess.run(["cwebp", "-quiet", "-q", "92", str(out), "-o", str(target)], check=True)
+
+    discord_preview()
 
 
 if __name__ == "__main__":

@@ -14,9 +14,11 @@ One self-hosted container updates the same message throughout the week using a c
 [![Languages](https://img.shields.io/badge/Languages-de%20%C2%B7%20en-6B7280)](docs/localization.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[Overview](#overview) • [Features](#features) • [Layouts](#layouts) • [Quick start](#quick-start) • [Docker Compose](#docker-compose) • [How it works](#how-it-works) • [Guides](#guides) • [Development](#development) • [Docs](docs/README.md)
+[Website](https://marquee.nichtlegacy.com/) • [Overview](#overview) • [Features](#features) • [Layouts](#layouts) • [Quick start](#quick-start) • [Docker Compose](#docker-compose) • [How it works](#how-it-works) • [Guides](#guides) • [Development](#development) • [Docs](docs/README.md)
 
-<img src=".github/images/layout-three-libraries.png" width="820" alt="English demo for a fictional Plex server. Fernwood Station leads the week, with rows for movies, shows and anime and four upcoming releases.">
+<a href=".github/images/layout-three-libraries.png">
+  <img src=".github/images/discord.png" width="640" alt="Discord preview of marquee’s weekly post for Cinema Club, with the Plex poster, Open in Plex and Fernwood Station buttons, and the last update time. Open the full-size poster.">
+</a>
 
 </div>
 
